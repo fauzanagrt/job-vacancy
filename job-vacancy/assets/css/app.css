@@ -1,0 +1,540 @@
+/* ----------------------------------------------------
+   Sistem Desain & Gaya Utama - Portal Lowongan Kerja
+---------------------------------------------------- */
+
+:root {
+    --primary-color: #2563eb;       /* Blue */
+    --primary-hover: #1d4ed8;
+    --success-color: #10b981;       /* Green */
+    --info-color: #06b6d4;          /* Cyan */
+    --warning-color: #f59e0b;        /* Amber */
+    --danger-color: #ef4444;         /* Red */
+    --background-gray: #f8fafc;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-light: #e2e8f0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--background-gray);
+    color: var(--text-dark);
+    min-height: 100vh;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* 1. STICKY NAVBAR (Glassmorphism ringan) */
+.navbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+    transition: all 0.3s ease;
+    z-index: 1030;
+    padding: 1rem 0;
+}
+
+.navbar-brand span {
+    letter-spacing: -0.5px;
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.btn-login {
+    transition: background 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-login:hover {
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.rounded-pill {
+    border-radius: 50rem !important;
+}
+
+/* 2. HERO SECTION */
+.hero-section {
+    padding: 7rem 0 6rem 0;
+    background: radial-gradient(100% 100% at 50% 0%, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animasi Background Lingkaran Halus pada Hero */
+.hero-section::before, .hero-section::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: floatBlob 10s infinite alternate ease-in-out;
+}
+.hero-section::before {
+    background: rgba(59, 130, 246, 0.15);
+    top: -50px;
+    left: -50px;
+}
+.hero-section::after {
+    background: rgba(16, 185, 129, 0.1);
+    bottom: -50px;
+    right: -50px;
+    animation-delay: 5s;
+}
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 40px) scale(1.1); }
+}
+
+.badge-hero {
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    padding: 0.6rem 1rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.badge-hero:hover {
+    transform: translateY(-2px);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.max-w-2xl {
+    max-width: 42rem;
+}
+
+/* SEARCH BOX MODERN */
+.search-box-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    padding: 0.75rem;
+    max-width: 1000px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-box-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 10px 10px -6px rgba(37, 99, 235, 0.05);
+    transform: translateY(-2px);
+}
+
+.input-group-custom {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-group-custom .form-control,
+.input-group-custom .form-select {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.input-group-custom .form-select {
+    cursor: pointer;
+}
+
+.border-start-custom {
+    border-left: 1px solid var(--border-light);
+}
+
+.rounded-pill-custom {
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rounded-pill-custom:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 991.98px) {
+    .border-start-custom {
+        border-left: 0;
+        border-top: 1px solid var(--border-light);
+    }
+}
+
+/* 3. STATS SECTION */
+.stat-card {
+    background: #ffffff;
+    border: 1px solid rgba(241, 245, 249, 0.8);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    background: rgba(37, 99, 235, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.stat-icon-wrapper.text-success { background: rgba(16, 185, 129, 0.05); }
+.stat-icon-wrapper.text-info { background: rgba(6, 182, 212, 0.05); }
+.stat-icon-wrapper.text-warning { background: rgba(245, 158, 11, 0.05); }
+
+/* 4. LOWONGAN TERBARU CARD GRID */
+.job-card-grid {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animasi cahaya menyapu saat hover */
+.job-card-grid::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    transition: all 0.6s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.job-card-grid:hover::before {
+    left: 200%;
+}
+
+.job-card-grid:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 10px 10px -6px rgba(37, 99, 235, 0.05);
+    border-color: rgba(37, 99, 235, 0.3);
+}
+
+.company-logo-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 10px;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.job-card-grid:hover .company-logo-avatar {
+    transform: scale(1.05);
+}
+
+.btn-bookmark {
+    background: rgba(241, 245, 249, 0.5);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 2;
+}
+
+.btn-bookmark:hover {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-color) !important;
+    transform: scale(1.1);
+}
+
+.card-title-link {
+    transition: color 0.2s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.card-title-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.badge-job-meta {
+    background: #f1f5f9;
+    color: var(--text-muted);
+    padding: 0.4rem 0.75rem;
+    font-weight: 500;
+    font-size: 0.8rem;
+    border-radius: 8px;
+}
+
+.small-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* 5. KATEGORI PEKERJAAN */
+.category-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+    display: block;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 20px -5px rgba(37, 99, 235, 0.1);
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(37, 99, 235, 0.06);
+    color: var(--primary-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.category-card:hover .category-icon {
+    background: var(--primary-color);
+    color: #ffffff;
+    transform: rotateY(180deg);
+}
+
+/* 6. PERUSAHAAN TERPERCAYA */
+.company-logo-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.company-logo-card:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.08);
+    border-color: var(--border-light);
+}
+
+.company-name-text {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    opacity: 0.6;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.company-logo-card:hover .company-name-text {
+    opacity: 1;
+}
+
+/* 7. PUSAT BANTUAN (FAQ) */
+.faq-accordion .accordion-item {
+    border: 1px solid var(--border-light);
+    border-radius: 12px !important;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.faq-accordion .accordion-button {
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    background-color: #ffffff;
+    box-shadow: none !important;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    color: var(--primary-color);
+    background-color: rgba(37, 99, 235, 0.02);
+}
+
+.faq-accordion .accordion-body {
+    padding: 0 1.5rem 1.25rem 1.5rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* 8. FOOTER */
+.footer {
+    background: #ffffff;
+    border-top: 1px solid var(--border-light);
+}
+
+.social-link {
+    width: 36px;
+    height: 36px;
+    background: #f1f5f9;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+}
+
+.social-link:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-5px) rotate(8deg);
+    box-shadow: 0 5px 10px rgba(37, 99, 235, 0.3);
+}
+
+.leading-relaxed {
+    line-height: 1.625;
+}
+
+/* 9. MOBILE RESPONSIVE TWEAKS */
+@media (max-width: 991.98px) {
+    /* Hero section */
+    .hero-section {
+        padding: 4rem 0 3rem 0;
+    }
+    .display-5 {
+        font-size: 2.25rem !important;
+    }
+    .hero-section::before, .hero-section::after {
+        width: 150px;
+        height: 150px;
+        filter: blur(50px);
+    }
+    
+    /* Search Box */
+    .search-box-card {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+    .border-start-custom {
+        border-left: 0 !important;
+        border-top: 1px solid var(--border-light);
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+    }
+    
+    /* Navbar Collapse Styling */
+    .navbar-collapse {
+        background: #0f172a;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    .navbar-nav .nav-link {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+    }
+    .navbar-nav .nav-link:hover {
+        background: rgba(255, 255, 255, 0.05);
+    }
+    
+    /* Align auth buttons on mobile */
+    .navbar-collapse .d-flex {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 0.75rem !important;
+        margin-top: 1rem !important;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar-collapse .btn, .navbar-collapse .small {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        display: flex;
+    }
+    
+    /* Footer */
+    .footer {
+        text-align: center;
+    }
+    .footer .navbar-brand {
+        justify-content: center;
+    }
+    .footer .d-flex.gap-3 {
+        justify-content: center;
+    }
+    .footer .align-items-start {
+        align-items: center !important;
+        justify-content: center;
+    }
+}
+
+/* 10. ADMIN PANEL UTILITIES */
+.soft-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+}
+
+.page-shell {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+/* Admin mobile: dropdown user readable */
+@media (max-width: 767.98px) {
+    .navbar-collapse .dropdown {
+        width: 100%;
+    }
+    .navbar-collapse .dropdown > a {
+        justify-content: center;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+    }
+}
